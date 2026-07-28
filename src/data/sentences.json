@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "s-hi-my-name-is-ana",
+  "en": "Hi, my name is Ana.",
+  "es": "Hola, mi nombre es Ana.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "linking name_is"
+ },
+ {
+  "id": "s-where-are-you-from",
+  "en": "Where are you from?",
+  "es": "¿De dónde eres?",
+  "level": "A1",
+  "type": "question",
+  "focus": "wh-question intonation"
+ },
+ {
+  "id": "s-i-m-from-peru-nice-to-meet-you",
+  "en": "I'm from Peru, nice to meet you.",
+  "es": "Soy de Perú, mucho gusto.",
+  "level": "A1",
+  "type": "response",
+  "focus": "contraction I'm"
+ },
+ {
+  "id": "s-what-do-you-do-for-work",
+  "en": "What do you do for work?",
+  "es": "¿A qué te dedicas?",
+  "level": "A1",
+  "type": "question",
+  "focus": "reduced do_you"
+ },
+ {
+  "id": "s-i-m-an-engineer-at-a-small-company",
+  "en": "I'm an engineer at a small company.",
+  "es": "Soy ingeniero en una empresa pequeña.",
+  "level": "A2",
+  "type": "response",
+  "focus": "schwa in 'an'"
+ },
+ {
+  "id": "s-how-old-are-you",
+  "en": "How old are you?",
+  "es": "¿Cuántos años tienes?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking how_old"
+ },
+ {
+  "id": "s-nice-to-meet-you-too",
+  "en": "Nice to meet you too.",
+  "es": "Mucho gusto también.",
+  "level": "A1",
+  "type": "response",
+  "focus": "linking meet_you"
+ },
+ {
+  "id": "s-this-is-my-friend-carlos",
+  "en": "This is my friend Carlos.",
+  "es": "Este es mi amigo Carlos.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "short i in 'this'"
+ },
+ {
+  "id": "s-do-you-speak-english",
+  "en": "Do you speak English?",
+  "es": "¿Hablas inglés?",
+  "level": "A1",
+  "type": "question",
+  "focus": "yes/no rising intonation"
+ },
+ {
+  "id": "s-yes-but-just-a-little",
+  "en": "Yes, but just a little.",
+  "es": "Sí, pero solo un poco.",
+  "level": "A1",
+  "type": "response",
+  "focus": "final -t in 'just'"
+ },
+ {
+  "id": "s-can-i-have-a-coffee-please",
+  "en": "Can I have a coffee, please?",
+  "es": "¿Me das un café, por favor?",
+  "level": "A1",
+  "type": "question",
+  "focus": "can reduced /kən/"
+ },
+ {
+  "id": "s-i-d-like-the-chicken-sandwich",
+  "en": "I'd like the chicken sandwich.",
+  "es": "Quisiera el sándwich de pollo.",
+  "level": "A2",
+  "type": "statement",
+  "focus": "contraction I'd"
+ },
+ {
+  "id": "s-anything-to-drink-with-that",
+  "en": "Anything to drink with that?",
+  "es": "¿Algo de tomar con eso?",
+  "level": "A2",
+  "type": "question",
+  "focus": "linking with_that"
+ },
+ {
+  "id": "s-just-water-for-me-thanks",
+  "en": "Just water for me, thanks.",
+  "es": "Solo agua para mí, gracias.",
+  "level": "A1",
+  "type": "response",
+  "focus": "final -ts cluster"
+ },
+ {
+  "id": "s-is-this-table-free",
+  "en": "Is this table free?",
+  "es": "¿Está libre esta mesa?",
+  "level": "A1",
+  "type": "question",
+  "focus": "short i in 'is'"
+ },
+ {
+  "id": "s-could-we-see-the-menu",
+  "en": "Could we see the menu?",
+  "es": "¿Podemos ver el menú?",
+  "level": "A2",
+  "type": "question",
+  "focus": "could reduced /kəd/"
+ },
+ {
+  "id": "s-can-we-get-the-check-please",
+  "en": "Can we get the check, please?",
+  "es": "¿Nos trae la cuenta, por favor?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking get_the"
+ },
+ {
+  "id": "s-i-don-t-eat-meat",
+  "en": "I don't eat meat.",
+  "es": "No como carne.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "contraction don't"
+ },
+ {
+  "id": "s-how-much-is-it",
+  "en": "How much is it?",
+  "es": "¿Cuánto cuesta?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking much_is_it"
+ },
+ {
+  "id": "s-that-s-eight-fifty-please",
+  "en": "That's eight fifty, please.",
+  "es": "Son ocho cincuenta, por favor.",
+  "level": "A1",
+  "type": "response",
+  "focus": "th in 'that's'"
+ },
+ {
+  "id": "s-how-s-it-going-today",
+  "en": "How's it going today?",
+  "es": "¿Cómo va todo hoy?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking how's_it"
+ },
+ {
+  "id": "s-pretty-good-thanks-for-asking",
+  "en": "Pretty good, thanks for asking.",
+  "es": "Bastante bien, gracias por preguntar.",
+  "level": "A2",
+  "type": "response",
+  "focus": "-ing ending"
+ },
+ {
+  "id": "s-the-weather-is-really-nice-today",
+  "en": "The weather is really nice today.",
+  "es": "El clima está muy agradable hoy.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "American r in 'really'"
+ },
+ {
+  "id": "s-it-looks-like-rain-doesn-t-it",
+  "en": "It looks like rain, doesn't it?",
+  "es": "Parece que va a llover, ¿no?",
+  "level": "A2",
+  "type": "question",
+  "focus": "tag question intonation"
+ },
+ {
+  "id": "s-what-did-you-do-this-weekend",
+  "en": "What did you do this weekend?",
+  "es": "¿Qué hiciste el fin de semana?",
+  "level": "A2",
+  "type": "question",
+  "focus": "did you → didja"
+ },
+ {
+  "id": "s-i-stayed-home-and-watched-movies",
+  "en": "I stayed home and watched movies.",
+  "es": "Me quedé en casa viendo películas.",
+  "level": "A2",
+  "type": "response",
+  "focus": "past -ed endings"
+ },
+ {
+  "id": "s-do-you-come-here-often",
+  "en": "Do you come here often?",
+  "es": "¿Vienes seguido por aquí?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking here_often"
+ },
+ {
+  "id": "s-not-really-it-s-my-first-time",
+  "en": "Not really, it's my first time.",
+  "es": "La verdad no, es mi primera vez.",
+  "level": "A2",
+  "type": "response",
+  "focus": "contraction it's"
+ },
+ {
+  "id": "s-have-a-great-day",
+  "en": "Have a great day!",
+  "es": "¡Que tengas un buen día!",
+  "level": "A1",
+  "type": "statement",
+  "focus": "long a in 'great'"
+ },
+ {
+  "id": "s-you-too-take-care",
+  "en": "You too, take care!",
+  "es": "¡Igualmente, cuídate!",
+  "level": "A1",
+  "type": "response",
+  "focus": "linking you_too"
+ },
+ {
+  "id": "s-excuse-me-where-s-the-bathroom",
+  "en": "Excuse me, where's the bathroom?",
+  "es": "Disculpa, ¿dónde está el baño?",
+  "level": "A1",
+  "type": "question",
+  "focus": "contraction where's"
+ },
+ {
+  "id": "s-it-s-down-the-hall-on-the-left",
+  "en": "It's down the hall on the left.",
+  "es": "Está al fondo del pasillo, a la izquierda.",
+  "level": "A1",
+  "type": "response",
+  "focus": "linking on_the"
+ },
+ {
+  "id": "s-how-do-i-get-to-the-station",
+  "en": "How do I get to the station?",
+  "es": "¿Cómo llego a la estación?",
+  "level": "A2",
+  "type": "question",
+  "focus": "reduced do_I"
+ },
+ {
+  "id": "s-go-straight-and-turn-right",
+  "en": "Go straight and turn right.",
+  "es": "Sigue derecho y dobla a la derecha.",
+  "level": "A1",
+  "type": "response",
+  "focus": "cluster str- initial"
+ },
+ {
+  "id": "s-is-it-far-from-here",
+  "en": "Is it far from here?",
+  "es": "¿Queda lejos de aquí?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking is_it"
+ },
+ {
+  "id": "s-no-it-s-about-five-minutes-away",
+  "en": "No, it's about five minutes away.",
+  "es": "No, está como a cinco minutos.",
+  "level": "A2",
+  "type": "response",
+  "focus": "linking minutes_away"
+ },
+ {
+  "id": "s-i-m-looking-for-the-bus-stop",
+  "en": "I'm looking for the bus stop.",
+  "es": "Estoy buscando la parada del bus.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "-ing in 'looking'"
+ },
+ {
+  "id": "s-you-can-t-miss-it",
+  "en": "You can't miss it.",
+  "es": "No te puedes perder.",
+  "level": "A2",
+  "type": "response",
+  "focus": "contraction can't"
+ },
+ {
+  "id": "s-which-way-is-the-museum",
+  "en": "Which way is the museum?",
+  "es": "¿Por dónde queda el museo?",
+  "level": "A2",
+  "type": "question",
+  "focus": "w sound in 'which'"
+ },
+ {
+  "id": "s-it-s-right-across-the-street",
+  "en": "It's right across the street.",
+  "es": "Está justo cruzando la calle.",
+  "level": "A1",
+  "type": "response",
+  "focus": "American r in 'across'"
+ },
+ {
+  "id": "s-how-much-does-this-cost",
+  "en": "How much does this cost?",
+  "es": "¿Cuánto cuesta esto?",
+  "level": "A1",
+  "type": "question",
+  "focus": "final -st cluster"
+ },
+ {
+  "id": "s-that-s-twenty-dollars-with-tax",
+  "en": "That's twenty dollars with tax.",
+  "es": "Son veinte dólares con impuesto.",
+  "level": "A2",
+  "type": "response",
+  "focus": "flap t in 'twenty'"
+ },
+ {
+  "id": "s-do-you-have-this-in-blue",
+  "en": "Do you have this in blue?",
+  "es": "¿Lo tienes en azul?",
+  "level": "A1",
+  "type": "question",
+  "focus": "short i in 'this'"
+ },
+ {
+  "id": "s-can-i-try-it-on",
+  "en": "Can I try it on?",
+  "es": "¿Me lo puedo probar?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking try_it_on"
+ },
+ {
+  "id": "s-the-fitting-room-is-over-there",
+  "en": "The fitting room is over there.",
+  "es": "El probador está por allá.",
+  "level": "A2",
+  "type": "statement",
+  "focus": "linking is_over"
+ },
+ {
+  "id": "s-i-ll-take-it-thank-you",
+  "en": "I'll take it, thank you.",
+  "es": "Me lo llevo, gracias.",
+  "level": "A1",
+  "type": "response",
+  "focus": "contraction I'll"
+ },
+ {
+  "id": "s-do-you-take-credit-cards",
+  "en": "Do you take credit cards?",
+  "es": "¿Aceptan tarjetas de crédito?",
+  "level": "A1",
+  "type": "question",
+  "focus": "final -ds in 'cards'"
+ },
+ {
+  "id": "s-sorry-we-only-take-cash",
+  "en": "Sorry, we only take cash.",
+  "es": "Disculpa, solo aceptamos efectivo.",
+  "level": "A2",
+  "type": "response",
+  "focus": "linking only_take"
+ },
+ {
+  "id": "s-can-i-get-a-receipt",
+  "en": "Can I get a receipt?",
+  "es": "¿Me das un recibo?",
+  "level": "A1",
+  "type": "question",
+  "focus": "silent p in 'receipt'"
+ },
+ {
+  "id": "s-it-s-too-expensive-for-me",
+  "en": "It's too expensive for me.",
+  "es": "Es muy caro para mí.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "linking too_expensive"
+ },
+ {
+  "id": "s-what-time-is-it-now",
+  "en": "What time is it now?",
+  "es": "¿Qué hora es?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking time_is_it"
+ },
+ {
+  "id": "s-it-s-half-past-seven",
+  "en": "It's half past seven.",
+  "es": "Son las siete y media.",
+  "level": "A1",
+  "type": "response",
+  "focus": "silent l in 'half'"
+ },
+ {
+  "id": "s-i-wake-up-at-six-every-day",
+  "en": "I wake up at six every day.",
+  "es": "Me despierto a las seis todos los días.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "linking wake_up_at"
+ },
+ {
+  "id": "s-do-you-want-to-grab-lunch",
+  "en": "Do you want to grab lunch?",
+  "es": "¿Quieres ir a almorzar?",
+  "level": "A2",
+  "type": "question",
+  "focus": "want to → wanna"
+ },
+ {
+  "id": "s-sure-i-d-love-to",
+  "en": "Sure, I'd love to.",
+  "es": "Claro, me encantaría.",
+  "level": "A2",
+  "type": "response",
+  "focus": "contraction I'd"
+ },
+ {
+  "id": "s-i-can-t-make-it-today-sorry",
+  "en": "I can't make it today, sorry.",
+  "es": "Hoy no puedo, lo siento.",
+  "level": "A2",
+  "type": "response",
+  "focus": "contraction can't"
+ },
+ {
+  "id": "s-maybe-next-week-works-better",
+  "en": "Maybe next week works better.",
+  "es": "Quizá la próxima semana sea mejor.",
+  "level": "A2",
+  "type": "statement",
+  "focus": "cluster next_week"
+ },
+ {
+  "id": "s-where-do-you-live",
+  "en": "Where do you live?",
+  "es": "¿Dónde vives?",
+  "level": "A1",
+  "type": "question",
+  "focus": "wh-question falling tone"
+ },
+ {
+  "id": "s-i-live-near-the-park",
+  "en": "I live near the park.",
+  "es": "Vivo cerca del parque.",
+  "level": "A1",
+  "type": "response",
+  "focus": "short i in 'live'"
+ },
+ {
+  "id": "s-my-phone-is-almost-dead",
+  "en": "My phone is almost dead.",
+  "es": "Mi teléfono casi no tiene batería.",
+  "level": "A2",
+  "type": "statement",
+  "focus": "linking is_almost"
+ },
+ {
+  "id": "s-can-you-say-that-again-please",
+  "en": "Can you say that again, please?",
+  "es": "¿Puedes repetir eso, por favor?",
+  "level": "A1",
+  "type": "question",
+  "focus": "linking that_again"
+ },
+ {
+  "id": "s-sorry-i-didn-t-catch-that",
+  "en": "Sorry, I didn't catch that.",
+  "es": "Perdón, no entendí eso.",
+  "level": "A2",
+  "type": "response",
+  "focus": "contraction didn't"
+ },
+ {
+  "id": "s-could-you-speak-more-slowly",
+  "en": "Could you speak more slowly?",
+  "es": "¿Podrías hablar más despacio?",
+  "level": "A1",
+  "type": "question",
+  "focus": "cluster sl- initial"
+ },
+ {
+  "id": "s-no-problem-take-your-time",
+  "en": "No problem, take your time.",
+  "es": "No hay problema, tómate tu tiempo.",
+  "level": "A1",
+  "type": "response",
+  "focus": "linking take_your"
+ },
+ {
+  "id": "s-i-m-learning-english-for-my-job",
+  "en": "I'm learning English for my job.",
+  "es": "Estoy aprendiendo inglés por mi trabajo.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "-ing in 'learning'"
+ },
+ {
+  "id": "s-that-sounds-really-interesting",
+  "en": "That sounds really interesting!",
+  "es": "¡Eso suena muy interesante!",
+  "level": "A2",
+  "type": "response",
+  "focus": "stress in 'interesting'"
+ },
+ {
+  "id": "s-see-you-tomorrow-at-the-office",
+  "en": "See you tomorrow at the office.",
+  "es": "Nos vemos mañana en la oficina.",
+  "level": "A1",
+  "type": "statement",
+  "focus": "linking at_the"
+ },
+ {
+  "id": "s-what-s-your-phone-number",
+  "en": "What's your phone number?",
+  "es": "¿Cuál es tu número de teléfono?",
+  "level": "A1",
+  "type": "question",
+  "focus": "contraction what's"
+ },
+ {
+  "id": "s-let-me-write-that-down",
+  "en": "Let me write that down.",
+  "es": "Déjame anotar eso.",
+  "level": "A2",
+  "type": "response",
+  "focus": "linking write_that"
+ },
+ {
+  "id": "s-thanks-so-much-for-your-help",
+  "en": "Thanks so much for your help.",
+  "es": "Muchas gracias por tu ayuda.",
+  "level": "A1",
+  "type": "response",
+  "focus": "th in 'thanks'"
+ },
+ {
+  "id": "s-could-you-walk-me-through-the-schedule-b",
+  "en": "Could you walk me through the schedule before we start?",
+  "es": "¿Podrías explicarme el cronograma antes de empezar?",
+  "level": "B1",
+  "type": "question",
+  "focus": "could_you reduction linking"
+ },
+ {
+  "id": "s-let-s-go-over-the-agenda-before-we-get-i",
+  "en": "Let's go over the agenda before we get into details.",
+  "es": "Repasemos la agenda antes de entrar en detalles.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "get into flap t"
+ },
+ {
+  "id": "s-i-think-we-should-push-the-meeting-to-th",
+  "en": "I think we should push the meeting to Thursday afternoon.",
+  "es": "Creo que deberíamos pasar la reunión al jueves por la tarde.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "should push sh cluster"
+ },
+ {
+  "id": "s-sorry-i-didn-t-catch-that-could-you-say-",
+  "en": "Sorry, I didn't catch that — could you say it again?",
+  "es": "Perdón, no entendí eso, ¿podrías repetirlo?",
+  "level": "B1",
+  "type": "response",
+  "focus": "didn't catch that stops"
+ },
+ {
+  "id": "s-can-we-circle-back-to-that-point-at-the-",
+  "en": "Can we circle back to that point at the end?",
+  "es": "¿Podemos retomar ese punto al final?",
+  "level": "B1",
+  "type": "question",
+  "focus": "circle back to linking"
+ },
+ {
+  "id": "s-let-me-share-my-screen-so-everyone-can-s",
+  "en": "Let me share my screen so everyone can see the numbers.",
+  "es": "Déjame compartir mi pantalla para que todos vean las cifras.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "let me lemme reduction"
+ },
+ {
+  "id": "s-does-anyone-have-questions-before-we-mov",
+  "en": "Does anyone have questions before we move on to the budget?",
+  "es": "¿Alguien tiene preguntas antes de pasar al presupuesto?",
+  "level": "B1",
+  "type": "question",
+  "focus": "move on to linking"
+ },
+ {
+  "id": "s-we-re-running-out-of-time-so-let-s-wrap-",
+  "en": "We're running out of time, so let's wrap it up.",
+  "es": "Se nos acaba el tiempo, así que terminemos.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "wrap it up linking"
+ },
+ {
+  "id": "s-i-ll-send-you-the-minutes-right-after-th",
+  "en": "I'll send you the minutes right after the call.",
+  "es": "Te enviaré el acta justo después de la llamada.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "I'll contraction rhythm"
+ },
+ {
+  "id": "s-let-s-take-that-offline-and-discuss-it-a",
+  "en": "Let's take that offline and discuss it after the meeting.",
+  "es": "Hablemos de eso aparte y discutámoslo después de la reunión.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "take that offline stress"
+ },
+ {
+  "id": "s-we-can-t-go-any-lower-than-that-on-price",
+  "en": "We can't go any lower than that on price.",
+  "es": "No podemos bajar más que eso en el precio.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "can't vs can vowel"
+ },
+ {
+  "id": "s-if-you-sign-this-month-we-ll-include-the",
+  "en": "If you sign this month, we'll include the training for free.",
+  "es": "Si firman este mes, incluiremos la capacitación gratis.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "if you palatalization"
+ },
+ {
+  "id": "s-that-works-for-us-as-long-as-delivery-st",
+  "en": "That works for us, as long as delivery stays on schedule.",
+  "es": "Eso nos funciona, siempre que la entrega siga en cronograma.",
+  "level": "B1",
+  "type": "response",
+  "focus": "as long as linking"
+ },
+ {
+  "id": "s-i-m-afraid-that-timeline-doesn-t-work-fo",
+  "en": "I'm afraid that timeline doesn't work for our team.",
+  "es": "Me temo que ese cronograma no funciona para nuestro equipo.",
+  "level": "B1",
+  "type": "response",
+  "focus": "doesn't work sentence stress"
+ },
+ {
+  "id": "s-let-s-meet-halfway-and-split-the-differe",
+  "en": "Let's meet halfway and split the difference on the fee.",
+  "es": "Encontrémonos a medio camino y dividamos la diferencia en la tarifa.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "split the difference rhythm"
+ },
+ {
+  "id": "s-what-would-it-take-to-close-this-deal-by",
+  "en": "What would it take to close this deal by Friday?",
+  "es": "¿Qué se necesitaría para cerrar este trato antes del viernes?",
+  "level": "B1",
+  "type": "question",
+  "focus": "would it flap t"
+ },
+ {
+  "id": "s-we-d-need-something-in-writing-before-we",
+  "en": "We'd need something in writing before we commit to anything.",
+  "es": "Necesitaríamos algo por escrito antes de comprometernos a algo.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "we'd need d cluster"
+ },
+ {
+  "id": "s-to-be-honest-your-offer-is-a-bit-below-o",
+  "en": "To be honest, your offer is a bit below our expectations.",
+  "es": "Para ser honesto, su oferta está un poco por debajo de nuestras expectativas.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "honest silent h"
+ },
+ {
+  "id": "s-today-i-ll-show-you-how-the-new-system-s",
+  "en": "Today I'll show you how the new system saves us time.",
+  "es": "Hoy les mostraré cómo el nuevo sistema nos ahorra tiempo.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "show you linking"
+ },
+ {
+  "id": "s-as-you-can-see-on-this-slide-costs-dropp",
+  "en": "As you can see on this slide, costs dropped by twenty percent.",
+  "es": "Como pueden ver en esta diapositiva, los costos bajaron veinte por ciento.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "as you palatalization"
+ },
+ {
+  "id": "s-the-main-takeaway-is-that-we-re-ahead-of",
+  "en": "The main takeaway is that we're ahead of schedule and under budget.",
+  "es": "La conclusión principal es que vamos adelantados y por debajo del presupuesto.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "ahead of linking"
+ },
+ {
+  "id": "s-feel-free-to-stop-me-if-anything-isn-t-c",
+  "en": "Feel free to stop me if anything isn't clear.",
+  "es": "Siéntanse libres de interrumpirme si algo no queda claro.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "feel free long e"
+ },
+ {
+  "id": "s-i-ll-walk-you-through-the-three-phases-o",
+  "en": "I'll walk you through the three phases of the project.",
+  "es": "Los guiaré por las tres fases del proyecto.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "walk you through linking"
+ },
+ {
+  "id": "s-let-s-start-with-a-quick-overview-of-whe",
+  "en": "Let's start with a quick overview of where we are.",
+  "es": "Empecemos con un resumen rápido de dónde estamos.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "with a weak linking"
+ },
+ {
+  "id": "s-this-chart-shows-how-demand-has-grown-ov",
+  "en": "This chart shows how demand has grown over the last year.",
+  "es": "Este gráfico muestra cómo ha crecido la demanda en el último año.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "grown over linking"
+ },
+ {
+  "id": "s-i-ll-wrap-up-with-next-steps-and-then-ta",
+  "en": "I'll wrap up with next steps and then take your questions.",
+  "es": "Cerraré con los próximos pasos y luego responderé sus preguntas.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "next steps consonant cluster"
+ },
+ {
+  "id": "s-hi-thanks-for-taking-my-call-on-such-sho",
+  "en": "Hi, thanks for taking my call on such short notice.",
+  "es": "Hola, gracias por atender mi llamada con tan poca anticipación.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "such short sh contrast"
+ },
+ {
+  "id": "s-you-re-breaking-up-a-little-can-you-hear",
+  "en": "You're breaking up a little — can you hear me okay?",
+  "es": "Se te corta un poco, ¿me escuchas bien?",
+  "level": "B1",
+  "type": "question",
+  "focus": "breaking up a linking"
+ },
+ {
+  "id": "s-could-you-put-me-through-to-someone-in-t",
+  "en": "Could you put me through to someone in the billing department?",
+  "es": "¿Podrías comunicarme con alguien del departamento de facturación?",
+  "level": "B1",
+  "type": "question",
+  "focus": "put me through stops"
+ },
+ {
+  "id": "s-i-m-calling-to-follow-up-on-the-proposal",
+  "en": "I'm calling to follow up on the proposal we sent last week.",
+  "es": "Llamo para dar seguimiento a la propuesta que enviamos la semana pasada.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "follow up on linking"
+ },
+ {
+  "id": "s-would-you-mind-holding-for-a-moment-whil",
+  "en": "Would you mind holding for a moment while I check that?",
+  "es": "¿Te importaría esperar un momento mientras lo verifico?",
+  "level": "B1",
+  "type": "question",
+  "focus": "would you palatalization"
+ },
+ {
+  "id": "s-let-me-get-back-to-you-once-i-ve-spoken-",
+  "en": "Let me get back to you once I've spoken with my manager.",
+  "es": "Déjame responderte cuando haya hablado con mi gerente.",
+  "level": "B1",
+  "type": "response",
+  "focus": "get back to stops"
+ },
+ {
+  "id": "s-perfect-i-ll-email-you-the-details-as-so",
+  "en": "Perfect, I'll email you the details as soon as we hang up.",
+  "es": "Perfecto, te enviaré los detalles por correo apenas colguemos.",
+  "level": "B1",
+  "type": "response",
+  "focus": "as soon as linking"
+ },
+ {
+  "id": "s-sorry-to-cut-you-off-but-i-have-another-",
+  "en": "Sorry to cut you off, but I have another call at three.",
+  "es": "Perdona que te interrumpa, pero tengo otra llamada a las tres.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "cut you palatalization"
+ },
+ {
+  "id": "s-the-way-i-see-it-we-should-hire-two-more",
+  "en": "The way I see it, we should hire two more engineers.",
+  "es": "Como yo lo veo, deberíamos contratar dos ingenieros más.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "way I see linking"
+ },
+ {
+  "id": "s-i-d-rather-finish-this-phase-before-we-t",
+  "en": "I'd rather finish this phase before we take on new work.",
+  "es": "Preferiría terminar esta fase antes de aceptar trabajo nuevo.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "I'd rather d cluster"
+ },
+ {
+  "id": "s-honestly-i-m-not-convinced-this-is-the-r",
+  "en": "Honestly, I'm not convinced this is the right approach.",
+  "es": "Honestamente, no estoy convencido de que este sea el enfoque correcto.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "honestly silent h"
+ },
+ {
+  "id": "s-if-you-ask-me-we-re-spending-too-much-on",
+  "en": "If you ask me, we're spending too much on software licenses.",
+  "es": "Si me preguntas, estamos gastando demasiado en licencias de software.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "ask me sk cluster"
+ },
+ {
+  "id": "s-i-see-your-point-but-i-still-think-we-sh",
+  "en": "I see your point, but I still think we should wait.",
+  "es": "Entiendo tu punto, pero aún creo que deberíamos esperar.",
+  "level": "B1",
+  "type": "response",
+  "focus": "see your linking"
+ },
+ {
+  "id": "s-from-my-point-of-view-the-risk-is-worth-",
+  "en": "From my point of view, the risk is worth taking.",
+  "es": "Desde mi punto de vista, el riesgo vale la pena.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "point of view rhythm"
+ },
+ {
+  "id": "s-i-d-say-the-biggest-challenge-is-getting",
+  "en": "I'd say the biggest challenge is getting everyone on board.",
+  "es": "Diría que el mayor desafío es lograr que todos se sumen.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "getting everyone flap t"
+ },
+ {
+  "id": "s-to-be-fair-the-team-did-the-best-they-co",
+  "en": "To be fair, the team did the best they could.",
+  "es": "Para ser justos, el equipo hizo lo mejor que pudo.",
+  "level": "B1",
+  "type": "response",
+  "focus": "did the best rhythm"
+ },
+ {
+  "id": "s-it-seems-to-me-we-re-overcomplicating-a-",
+  "en": "It seems to me we're overcomplicating a simple problem.",
+  "es": "Me parece que estamos complicando demasiado un problema simple.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "overcomplicating word stress"
+ },
+ {
+  "id": "s-don-t-get-me-wrong-i-like-the-idea-just-",
+  "en": "Don't get me wrong, I like the idea — just not the timing.",
+  "es": "No me malinterpretes, me gusta la idea, solo que no el momento.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "don't get me stops"
+ },
+ {
+  "id": "s-at-the-end-of-the-day-it-comes-down-to-c",
+  "en": "At the end of the day, it comes down to cost.",
+  "es": "Al fin y al cabo, todo se reduce al costo.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "end of the linking"
+ },
+ {
+  "id": "s-i-m-on-the-fence-about-moving-the-launch",
+  "en": "I'm on the fence about moving the launch to September.",
+  "es": "Estoy indeciso sobre mover el lanzamiento a septiembre.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "on the fence rhythm"
+ },
+ {
+  "id": "s-the-concrete-pour-is-scheduled-for-frida",
+  "en": "The concrete pour is scheduled for Friday morning at seven.",
+  "es": "El vaciado de concreto está programado para el viernes a las siete de la mañana.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "concrete pour noun stress"
+ },
+ {
+  "id": "s-we-trained-the-model-on-thousands-of-pho",
+  "en": "We trained the model on thousands of photos from the site.",
+  "es": "Entrenamos el modelo con miles de fotos de la obra.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "thousands of linking"
+ },
+ {
+  "id": "s-the-steel-delivery-got-delayed-so-we-ll-",
+  "en": "The steel delivery got delayed, so we'll adjust the sequence.",
+  "es": "La entrega del acero se retrasó, así que ajustaremos la secuencia.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "got delayed d stops"
+ },
+ {
+  "id": "s-have-the-drawings-been-approved-by-the-s",
+  "en": "Have the drawings been approved by the structural engineer yet?",
+  "es": "¿Los planos ya fueron aprobados por el ingeniero estructural?",
+  "level": "B1",
+  "type": "question",
+  "focus": "have the weak form"
+ },
+ {
+  "id": "s-the-bim-model-flagged-a-clash-between-th",
+  "en": "The BIM model flagged a clash between the ducts and the beams.",
+  "es": "El modelo BIM detectó una interferencia entre los ductos y las vigas.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "flagged a clash cluster"
+ },
+ {
+  "id": "s-safety-first-nobody-goes-on-site-without",
+  "en": "Safety first — nobody goes on site without a helmet and vest.",
+  "es": "La seguridad primero: nadie entra a la obra sin casco y chaleco.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "without a linking"
+ },
+ {
+  "id": "s-the-ai-detects-cracks-in-the-concrete-fr",
+  "en": "The AI detects cracks in the concrete from drone footage.",
+  "es": "La IA detecta grietas en el concreto a partir de video de dron.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "detects cracks ks cluster"
+ },
+ {
+  "id": "s-we-re-about-two-weeks-behind-on-the-foun",
+  "en": "We're about two weeks behind on the foundation work.",
+  "es": "Vamos unas dos semanas atrasados con el trabajo de cimentación.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "about two t stops"
+ },
+ {
+  "id": "s-can-you-update-the-site-plan-before-tomo",
+  "en": "Can you update the site plan before tomorrow's inspection?",
+  "es": "¿Puedes actualizar el plano de obra antes de la inspección de mañana?",
+  "level": "B1",
+  "type": "question",
+  "focus": "can you reduction"
+ },
+ {
+  "id": "s-the-model-s-accuracy-improved-once-we-cl",
+  "en": "The model's accuracy improved once we cleaned up the training data.",
+  "es": "La precisión del modelo mejoró cuando limpiamos los datos de entrenamiento.",
+  "level": "B2",
+  "type": "statement",
+  "focus": "cleaned up linking"
+ },
+ {
+  "id": "s-we-ll-need-a-crane-on-site-for-at-least-",
+  "en": "We'll need a crane on site for at least three days.",
+  "es": "Necesitaremos una grúa en obra por al menos tres días.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "at least t stops"
+ },
+ {
+  "id": "s-the-sensors-send-readings-to-the-dashboa",
+  "en": "The sensors send readings to the dashboard every five minutes.",
+  "es": "Los sensores envían lecturas al tablero cada cinco minutos.",
+  "level": "B1",
+  "type": "statement",
+  "focus": "sensors send s contrast"
+ },
+ {
+  "id": "s-thanks-everyone-for-joining-let-s-get-st",
+  "en": "Thanks everyone for joining — let's get started, shall we?",
+  "es": "Gracias a todos por unirse, ¿empezamos?",
+  "level": "B1",
+  "type": "question",
+  "focus": "let's get t stops"
+ },
+ {
+  "id": "s-could-you-send-me-the-updated-numbers-by",
+  "en": "Could you send me the updated numbers by end of day?",
+  "es": "¿Podrías enviarme las cifras actualizadas antes de terminar el día?",
+  "level": "B1",
+  "type": "question",
+  "focus": "end of day linking"
+ }
+]
