@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { ReactElement } from 'react';
 import {
+  ArrowLeft,
   BookOpenCheck,
   Ear,
   Flame,
@@ -46,6 +47,7 @@ export default function HomeScreen({
   theme,
   soundOn,
   onSelectDrill,
+  onBack,
   onToggleTheme,
   onToggleSound,
 }: {
@@ -55,6 +57,7 @@ export default function HomeScreen({
   theme: 'dark' | 'light';
   soundOn: boolean;
   onSelectDrill: (drill: DrillKind) => void;
+  onBack?: () => void;
   onToggleTheme: () => void;
   onToggleSound: () => void;
 }) {
@@ -72,9 +75,16 @@ export default function HomeScreen({
   return (
     <div className="te-screen mx-auto w-full max-w-5xl px-5 pb-16 pt-8 sm:px-8">
       <header className="flex items-center justify-between gap-4">
-        <div>
-          <p className="te-eyebrow">GEN+ · English System</p>
-          <h1 className="te-display text-2xl font-bold sm:text-3xl">Trainer English</h1>
+        <div className="flex items-center gap-3">
+          {onBack && (
+            <button type="button" className="te-btn-ghost p-2.5" onClick={onBack} aria-label="Volver al inicio">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+          )}
+          <div>
+            <p className="te-eyebrow">AECODE · Entrenamiento dirigido</p>
+            <h1 className="te-display text-2xl font-bold sm:text-3xl">Trainer English</h1>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <button type="button" className="te-btn-ghost p-2.5" onClick={onToggleSound} aria-label={soundOn ? 'Silenciar sonidos' : 'Activar sonidos'}>

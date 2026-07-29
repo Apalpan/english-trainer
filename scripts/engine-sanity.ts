@@ -188,5 +188,112 @@ check('sin pares duplicados', new Set(MINIMAL_PAIRS.map((pair) => `${pair.a}|${p
 check('a ≠ b en todos', MINIMAL_PAIRS.every((pair) => pair.a !== pair.b));
 check('todos con contraste y explicación', MINIMAL_PAIRS.every((pair) => pair.contrast && pair.why.length > 20));
 
+/* ---------- conversación: escenarios ---------- */
+console.log('\n[escenarios de conversación]');
+const { SCENARIOS } = await import('../src/conversation/scenarios');
+check('5 escenarios', SCENARIOS.length === 5);
+check('ids únicos de escenario', new Set(SCENARIOS.map((scenario) => scenario.id)).size === 5);
+check('6 turnos por escenario', SCENARIOS.every((scenario) => scenario.turns.length === 6));
+const badTurns = SCENARIOS.flatMap((scenario) =>
+  scenario.turns.filter(
+    (turn) =>
+      !turn.tutorEn || !turn.tutorEs || !turn.objectiveEs || !turn.hintEs ||
+      turn.expected.length < 2 || turn.targetVocab.length < 2 ||
+      turn.expected.some((answer) => !answer.text || answer.keywords.length < 2 || answer.keywords.some((keyword) => keyword.includes(' '))),
+  ),
+);
+check('turnos completos (modelos, keywords 1-palabra, vocab)', badTurns.length === 0, `${badTurns.length} turnos malos`);
+const vocabMiss = SCENARIOS.flatMap((scenario) =>
+  scenario.turns.filter((turn) =>
+    turn.targetVocab.some((target) =>
+      !turn.expected.some((answer) => answer.text.toLowerCase().includes(target)),
+    ),
+  ),
+);
+check('targetVocab aparece en alguna respuesta modelo', vocabMiss.length === 0, `${vocabMiss.length} turnos con vocab huérfano`);
+
+/* ---------- conversación: evaluador ---------- */
+console.log('\n[evaluador conversacional]');
+const { evaluateTurn, checkGrammar, GRAMMAR_RULES } = await import('../src/conversation/evaluator');
+const sampleTurn = SCENARIOS[0].turns[0]; // "What's your name?" → nice to meet you
+
+const perfectEval = evaluateTurn({
+  turn: sampleTurn,
+  transcripts: [sampleTurn.expected[0].text.toLowerCase()],
+  durationMs: 3500,
+  inputMode: 'voice',
+});
+check('respuesta modelo exacta → overall alto', perfectEval.overall >= 85, `overall ${perfectEval.overall}`);
+check('5 skills evaluadas', perfectEval.skills.length === 5);
+check('pasa el umbral', perfectEval.passed);
+
+const emptyEval = evaluateTurn({ turn: sampleTurn, transcripts: [''], durationMs: 2000, inputMode: 'voice' });
+check('respuesta vacía → overall bajo y no pasa', emptyEval.overall < 40 && !emptyEval.passed, `overall ${emptyEval.overall}`);
+
+const textEval = evaluateTurn({
+  turn: sampleTurn,
+  transcripts: ['hello my name is carlos nice to meet you'],
+  durationMs: 0,
+  inputMode: 'text',
+});
+check('modo texto: pronunciación y fluidez = null', textEval.skills.filter((skill) => skill.score === null).length === 2);
+check('modo texto: overall sigue calculando', textEval.overall > 60, String(textEval.overall));
+
+const grammarEval = evaluateTurn({
+  turn: sampleTurn,
+  transcripts: ['i have thirty years and i am agree with you'],
+  durationMs: 4000,
+  inputMode: 'voice',
+});
+check('detecta "I have 30 years" + "I am agree"', grammarEval.corrections.length === 2, grammarEval.corrections.map((hit) => hit.ruleId).join(','));
+
+check('reglas sin falsos positivos en frases correctas', [
+  'i am thirty years old',
+  'people are working on the site',
+  'i agree with the proposal',
+  'it depends on the schedule',
+  'i do not have time today',
+  'many people attend the meeting',
+].every((sentence) => checkGrammar(sentence).length === 0));
+check('≥14 reglas de gramática cargadas', GRAMMAR_RULES.length >= 14, String(GRAMMAR_RULES.length));
+
+const fluencySlow = evaluateTurn({ turn: sampleTurn, transcripts: ['hello my name is ana nice to meet you'], durationMs: 30000, inputMode: 'voice' });
+const fluencyGood = evaluateTurn({ turn: sampleTurn, transcripts: ['hello my name is ana nice to meet you'], durationMs: 4500, inputMode: 'voice' });
+const slowScore = fluencySlow.skills.find((skill) => skill.skill === 'fluency')?.score ?? 0;
+const goodScore = fluencyGood.skills.find((skill) => skill.skill === 'fluency')?.score ?? 0;
+check('fluidez premia ritmo natural sobre lento', goodScore > slowScore, `${goodScore} vs ${slowScore}`);
+
+/* ---------- conversación: progreso ---------- */
+console.log('\n[progreso conversacional]');
+const { saveRecord, loadProfile, estimateLevel, skillStates, recommendScenario, recurringErrors } = await import('../src/conversation/progress');
+memoryStore.delete('trainerenglish-v1:conversation');
+check('perfil vacío → sin diagnóstico', estimateLevel(loadProfile().records).level === null);
+const fakeRecord = (overall: number, level: 'A1' | 'A2' | 'B1', daysAgo: number): Parameters<typeof saveRecord>[0] => ({
+  id: `test-${Math.random()}`,
+  scenarioId: 'daily',
+  scenarioTitle: 'Test',
+  level,
+  dateISO: new Date(Date.now() - daysAgo * 86400000).toISOString(),
+  durationMs: 300000,
+  turnsDone: 6,
+  turnsTotal: 6,
+  skillAvgs: { clarity: overall, grammar: overall, pronunciation: overall },
+  overall,
+  errorRuleIds: overall < 70 ? ['am-agree', 'am-agree'] : [],
+  voiceAnswers: 6,
+});
+saveRecord(fakeRecord(75, 'A1', 2));
+saveRecord(fakeRecord(80, 'A1', 1));
+check('A1 dominado → nivel A1', estimateLevel(loadProfile().records).level === 'A1');
+saveRecord(fakeRecord(72, 'A2', 0));
+check('A2 con ≥70 → nivel A2', estimateLevel(loadProfile().records).level === 'A2');
+const states = skillStates(loadProfile().records);
+check('skillStates devuelve 5 skills', states.length === 5);
+check('claridad tiene promedio', states.find((state) => state.skill === 'clarity')?.current !== null);
+const nextReco = recommendScenario(loadProfile().records, SCENARIOS);
+check('recomienda un escenario válido', SCENARIOS.some((scenario) => scenario.id === nextReco.id));
+saveRecord(fakeRecord(60, 'A2', 0));
+check('errores recurrentes detectados', recurringErrors(loadProfile().records)[0]?.ruleId === 'am-agree');
+
 console.log(failures ? `\n${failures} FALLAS` : '\nMOTOR SANO ✅');
 process.exit(failures ? 1 : 0);

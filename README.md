@@ -1,9 +1,33 @@
-# Trainer English — GEN+
+# Trainer English — AECODE
 
-Entrenador de inglés básico-intermedio (A1→B1+) estilo arcade premium, heredero directo de
-**Trainer Math 3.0** (mismo design system GEN+ OKLCH, misma capa de juego ELO/combos/XP,
-mismo estándar de QA). Enfocado en **vocabulario de alta frecuencia** y **speaking real**
-para un hispanohablante profesional (incluye tema de inglés AEC/BIM/IA).
+Entrenador de inglés conversacional para adultos profesionales hispanohablantes.
+**2.0**: producto conversation-first con identidad AECODE (navy + violeta/índigo,
+verde solo para progreso confirmado, Manrope) sobre el motor arcade heredado de
+Trainer Math 3.0.
+
+## El loop principal (2.0)
+
+`nivel actual → elegir situación → conversar con el tutor → feedback por respuesta → reintentar → progreso por habilidad`
+
+- **Home conversacional**: nivel estimado (A1/A2/B1), objetivo semanal, skill activa
+  (la más débil), siguiente práctica recomendada y CTA único "Iniciar conversación".
+- **5 escenarios guiados** (`src/conversation/scenarios.ts`): conocer a alguien (A1),
+  hotel en viaje (A2), reunión de obra AEC (A2), entrevista (B1), pitch a inversionistas (B1).
+  6 turnos cada uno, con respuestas modelo, keywords de cobertura y vocabulario objetivo.
+- **Sesión con tutor**: TTS habla, tú respondes por micrófono (ASR) o escribiendo
+  (fallback accesible). Estados explícitos: permiso de mic, escuchando, grabando con
+  transcripción parcial, sin voz, procesando, feedback, reintento, pausa, errores de red/audio.
+- **Feedback por respuesta** (`src/conversation/evaluator.ts`): 5 señales honestas —
+  claridad (cobertura de keywords), pronunciación (alineamiento de voz), gramática
+  (16 reglas de errores clásicos ES→EN), vocabulario objetivo y fluidez (wpm). Frase
+  original vs versión modelo con audio, explicación breve, reintento.
+- **Resumen**: habilidades practicadas, mejora vs tu promedio anterior, errores
+  recurrentes y próxima práctica. "Progreso guardado" en verde solo al persistir.
+- **Entrenamiento dirigido** (capa secundaria): los 6 drills de la 1.x siguen intactos.
+
+**Puntos de conexión futuros** (marcados en código): evaluación LLM en
+`evaluator.ts` (mismo shape `TurnFeedback`), sincronización backend en `progress.ts`
+(clave `trainerenglish-v1:conversation`).
 
 ## Correr
 
@@ -51,7 +75,14 @@ Fuente: `data/raw/*.json` → `npm run dataset` → `src/data/*.json`.
 
 ## Decisiones que no revertir
 
-- GEN+ Design: azul estructural OKLCH hue 250; naranja hue 42 SOLO en el CTA y el micrófono vivo.
+- Marca AECODE verificada (vault `Deck-Maestro-AECODE-Startup/brand/DESIGN.md`): navy
+  `#0E1121`, acción `#4A3AC1` + gradiente `#4465EE→#6D12E3`, lavanda `#A6A7FF` para foco,
+  **verde `#17B14E` SOLO progreso confirmado**. Manrope display+UI. Nada de teal ni naranja.
+- `choices` de Arena/Blitz memoizados SOLO por `index` (la reinserción por fallo muta la cola).
+- Evaluador conversacional: keywords de claridad son palabras sueltas en minúsculas; todo
+  `targetVocab` debe aparecer en alguna respuesta modelo (el sanity lo verifica).
+- En el home, la columna de texto del héroe lleva `min-w-[13rem]`: sin él, `flex-1` la
+  aplasta a una palabra por línea en 375px.
 - El ELO es la única métrica de habilidad; XP es feedback y no gatea nada.
 - `choices` de la Arena se memoiza SOLO por `index`: la reinserción por fallo muta `queue`
   en pleno feedback y un recompute rebarajaría las opciones mostradas.

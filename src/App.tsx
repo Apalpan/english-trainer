@@ -14,6 +14,12 @@ import { addXp, getRankForElo, loadDailyGoal, loadDayStreak, registerSessionReco
 import type { RankDef, SessionRecordResult } from './lib/gameSystem';
 import { isSoundEnabled, playRankUp, playSessionComplete, setSoundEnabled } from './lib/soundEngine';
 import { loadSessions, saveSession, readJson, writeJson } from './lib/storage';
+import type { ConversationRecord } from './conversation/types';
+import { getScenario, SCENARIOS } from './conversation/scenarios';
+import ConversationHomeScreen from './components/screens/ConversationHomeScreen';
+import ScenarioSelectScreen from './components/screens/ScenarioSelectScreen';
+import ConversationSessionScreen from './components/screens/ConversationSessionScreen';
+import ConversationSummaryScreen from './components/screens/ConversationSummaryScreen';
 import HomeScreen from './components/screens/HomeScreen';
 import SetupScreen from './components/screens/SetupScreen';
 import VocabArenaScreen from './components/screens/VocabArenaScreen';
@@ -24,20 +30,20 @@ import PronunciationScreen from './components/screens/PronunciationScreen';
 import BlitzScreen from './components/screens/BlitzScreen';
 import ResultsScreen from './components/screens/ResultsScreen';
 
-type Screen = 'home' | 'setup' | 'arena' | 'results';
+type Screen =
+  | 'home'          // home conversacional (primera vista)
+  | 'scenarios'     // elegir situación
+  | 'conversation'  // sesión con el tutor
+  | 'convSummary'   // resumen + guardado de progreso
+  | 'drills'        // entrenamiento dirigido (hub de los 6 drills)
+  | 'setup'
+  | 'arena'
+  | 'results';
+
 type AppTheme = 'dark' | 'light';
 
 const THEME_KEY = 'trainerenglish-v1:theme';
 const CONFIGS_KEY = 'trainerenglish-v1:configs';
-
-export interface ArenaResult {
-  answers: TrainingSession['answers'];
-  totalTimeMs: number;
-  xpEarned: number;
-  bestCombo: number;
-  /** score héroe alternativo (blitz / speaking) */
-  heroScore?: number;
-}
 
 export interface GameOutcome {
   xpEarned: number;
@@ -106,7 +112,7 @@ interface StoredConfigs {
 
 export default function App() {
   const stored = useMemo(() => readJson<StoredConfigs>(CONFIGS_KEY, {}), []);
-  const [screen, setScreen] = useState<Screen>('home');
+  const [screen, setScreenRaw] = useState<Screen>('home');
   const [theme, setTheme] = useState<AppTheme>(readTheme);
   const [drill, setDrill] = useState<DrillKind>('vocabArena');
   const [sessions, setSessions] = useState<TrainingSession[]>([]);
@@ -115,10 +121,36 @@ export default function App() {
   // key estable por partida: solo cambia al INICIAR una partida nueva
   const [runId, setRunId] = useState(0);
 
+  // conversación
+  const [convScenarioId, setConvScenarioId] = useState<string>(SCENARIOS[0].id);
+  const [convRecord, setConvRecord] = useState<ConversationRecord | null>(null);
+  const [convRunId, setConvRunId] = useState(0);
+
+  /**
+   * View Transitions como progressive enhancement SOLO en los cambios de vista
+   * con continuidad narrativa (conversación ↔ feedback ↔ progreso). Con
+   * reduced-motion o sin soporte, la navegación es un cambio directo.
+   */
+  const setScreen = useCallback((next: Screen) => {
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doc = document as Document & { startViewTransition?: (callback: () => void) => void };
+    if (!reduced && typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(() => setScreenRaw(next));
+    } else {
+      setScreenRaw(next);
+    }
+  }, []);
+
   const startRun = useCallback(() => {
     setRunId((value) => value + 1);
     setScreen('arena');
-  }, []);
+  }, [setScreen]);
+
+  const startConversation = useCallback((scenarioId: string) => {
+    setConvScenarioId(scenarioId);
+    setConvRunId((value) => value + 1);
+    setScreen('conversation');
+  }, [setScreen]);
 
   const [vocabArena, setVocabArena] = useState<VocabArenaConfig>({ ...defaultVocabArena, ...stored.vocabArena });
   const [flashCards, setFlashCards] = useState<FlashCardsConfig>({ ...defaultFlashCards, ...stored.flashCards });
@@ -135,7 +167,7 @@ export default function App() {
     try {
       localStorage.setItem(THEME_KEY, theme);
       document.documentElement.dataset.theme = theme;
-      document.documentElement.style.background = theme === 'light' ? '#f3f5f9' : '#0b0e14';
+      document.documentElement.style.background = theme === 'light' ? '#f5f5f6' : '#0e1121';
     } catch {
       // localStorage puede fallar en contextos restringidos.
     }
@@ -170,13 +202,59 @@ export default function App() {
     if (rankAfter.index > rankBefore.index) playRankUp();
     else playSessionComplete();
     setScreen('results');
-  }, [sessions]);
+  }, [sessions, setScreen]);
+
+  const finishConversation = useCallback((record: ConversationRecord) => {
+    setConvRecord(record);
+    playSessionComplete();
+    setScreen('convSummary');
+  }, [setScreen]);
 
   const latestSession = sessions[0];
+  const convScenario = getScenario(convScenarioId) ?? SCENARIOS[0];
 
   return (
-    <main className="te-app" data-theme={theme} data-surface={screen === 'arena' ? 'focus' : undefined}>
+    <main className="te-app" data-theme={theme} data-surface={screen === 'arena' || screen === 'conversation' ? 'focus' : undefined}>
       {screen === 'home' && (
+        <ConversationHomeScreen
+          theme={theme}
+          soundOn={soundOn}
+          onStartConversation={startConversation}
+          onPickScenario={() => setScreen('scenarios')}
+          onOpenDrills={() => setScreen('drills')}
+          onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+          onToggleSound={() => {
+            setSoundOn((current) => {
+              setSoundEnabled(!current);
+              return !current;
+            });
+          }}
+        />
+      )}
+
+      {screen === 'scenarios' && (
+        <ScenarioSelectScreen onStart={startConversation} onBack={() => setScreen('home')} />
+      )}
+
+      {screen === 'conversation' && (
+        <ConversationSessionScreen
+          key={`conv-${convRunId}`}
+          scenario={convScenario}
+          onFinish={finishConversation}
+          onExit={() => setScreen('home')}
+        />
+      )}
+
+      {screen === 'convSummary' && convRecord && (
+        <ConversationSummaryScreen
+          record={convRecord}
+          onAnother={() => setScreen('scenarios')}
+          onRepeat={() => startConversation(convRecord.scenarioId)}
+          onHome={() => setScreen('home')}
+        />
+      )}
+
+      {screen === 'drills' && (
         <HomeScreen
           sessions={sessions}
           daily={daily}
@@ -184,6 +262,7 @@ export default function App() {
           theme={theme}
           soundOn={soundOn}
           onSelectDrill={(nextDrill) => { setDrill(nextDrill); setScreen('setup'); }}
+          onBack={() => setScreen('home')}
           onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
           onToggleSound={() => {
             setSoundOn((current) => {
@@ -210,7 +289,7 @@ export default function App() {
           onChangePronunciation={setPronunciation}
           onChangeBlitz={setBlitz}
           onStart={startRun}
-          onBack={() => setScreen('home')}
+          onBack={() => setScreen('drills')}
         />
       )}
 
@@ -218,7 +297,7 @@ export default function App() {
         <VocabArenaScreen key={`arena-${runId}`} config={vocabArena} sessions={sessions} onComplete={completeSession} onExit={() => setScreen('setup')} />
       )}
       {screen === 'arena' && drill === 'flashCards' && (
-        <FlashCardsScreen key={`cards-${runId}`} config={flashCards} sessions={sessions} onComplete={completeSession} onExit={() => setScreen('home')} />
+        <FlashCardsScreen key={`cards-${runId}`} config={flashCards} sessions={sessions} onComplete={completeSession} onExit={() => setScreen('drills')} />
       )}
       {screen === 'arena' && drill === 'listening' && (
         <ListeningScreen key={`listen-${runId}`} config={listening} sessions={sessions} onComplete={completeSession} onExit={() => setScreen('setup')} />
@@ -239,7 +318,7 @@ export default function App() {
           outcome={outcome}
           onRepeat={startRun}
           onConfigure={() => setScreen('setup')}
-          onHome={() => setScreen('home')}
+          onHome={() => setScreen('drills')}
         />
       )}
     </main>
